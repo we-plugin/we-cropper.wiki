@@ -1,6 +1,6 @@
 ### we-cropper可以轻松地应用在WePY框架中，实现“自定义裁剪组件”
 
-> 由于在WePY中，canvas-id不能通过变量赋值，具体原因请戳[这里](https://github.com/Tencent/wepy/issues/776#issuecomment-360968218) ，目前只能在WePY模板中写死canvas-id,we-cropper其它功能均能正常使用
+> 在WePY中，canvas-id不能通过变量赋值，具体原因请戳[这里](https://github.com/Tencent/wepy/issues/776#issuecomment-360968218) ，目前可以在WePY模板中写死canvas-id，we-cropper的功能均能正常使用
 
 - 组件：`components/wepy-com-cropper.wpy`
 
