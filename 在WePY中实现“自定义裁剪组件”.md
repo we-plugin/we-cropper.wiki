@@ -63,10 +63,6 @@ export default class Cropper extends wepy.component {
       this.$.getCropperImage(fn)
     }
 
-  onLoad () {
-    const options = this.options
-  }
-
   onReady () {
     const options = this.options
     this.$ = new WeCropper(options)
