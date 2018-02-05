@@ -4,7 +4,7 @@
 
 #### 安装we-cropper
 
-`npm install we-cropper --save-dev`
+`npm install we-cropper --save`
 
 #### 封装组件：`components/wepy-com-cropper.wpy`
 
