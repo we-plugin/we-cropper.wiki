@@ -2,7 +2,11 @@
 
 > 在WePY中，canvas-id不能通过变量赋值，具体原因请戳[这里](https://github.com/Tencent/wepy/issues/776#issuecomment-360968218) ，目前可以在WePY模板中写死canvas-id，we-cropper的功能均能正常使用
 
-- 组件：`components/wepy-com-cropper.wpy`
+#### 安装we-cropper
+
+`npm install we-cropper --save-dev`
+
+#### 封装组件：`components/wepy-com-cropper.wpy`
 
 ``` vue
 
@@ -89,7 +93,7 @@ export default class Cropper extends wepy.component {
 
 ```
 
-- 在Page中使用组件
+#### 在Page中使用组件
 ``` vue
 <template>
   <cropper :options="cropperOpt"></cropper>
