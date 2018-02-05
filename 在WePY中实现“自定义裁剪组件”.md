@@ -30,6 +30,7 @@ import WeCropper from 'we-cropper'
 export default class Cropper extends wepy.component {
   data = {
     $: null,
+    id: 'cropper',
     width: 750,
     height: 750,
     disable: true
