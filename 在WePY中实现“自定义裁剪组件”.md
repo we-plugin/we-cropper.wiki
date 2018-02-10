@@ -31,13 +31,20 @@ export default class Cropper extends wepy.component {
   data = {
     $: null,
     id: 'cropper',
-    width: 750,
-    height: 750,
     disable: true
   }
 
   props = {
     options: Object
+  }
+
+  computed = {
+    width () {
+      return this.options.width
+    },
+    height () {
+      return this.options.height
+    }
   }
 
   methods = {
@@ -57,7 +64,7 @@ export default class Cropper extends wepy.component {
 
     pushOrigin (src) {
       this.$.pushOrign(src)
-    }
+    } 
     updateCanvas () {
       this.$.updateCanvas()
     }
@@ -68,23 +75,20 @@ export default class Cropper extends wepy.component {
       this.$.getCropperImage(fn)
     }
 
-  onReady () {
+  onLoad () {
     const options = this.options
+    options.id = this.id
     this.$ = new WeCropper(options)
     .on('ready', (...args) => {
-      console.log('ready')
       this.$emit('ready', ...args) 
     })
     .on('beforeImageLoad', (...args) => {
-      console.log('beforeImageLoad')
       this.$emit('beforeImageLoad', ...args)
     })
     .on('imageLoad', (...args) => {
-      console.log('imageLoad')
       this.$emit('imageLoad', ...args)
     })
     .on('beforeDraw', (...args) => {
-       console.log('beforeDraw')
       this.$emit('beforeDraw', ...args)
     })
     .updateCanvas()
@@ -92,24 +96,31 @@ export default class Cropper extends wepy.component {
 }
 </script>
 
+<style>
+</style>
+
+
 ```
 
 #### 在Page中使用组件
 ``` vue
 <template>
-  <cropper :options="cropperOpt"></cropper>
+<view>
+  <cropper :options="cropperOpt"
+    @beforeImageLoad="bl"></cropper>
   <view class="cropper-buttons">
-     <view
-       class="upload"
-       @tap="uploadTap">
-       上传图片
-     </view>
-     <view
-       class="getCropperImage"
-       @tap="getCropperImage">
-       生成图片
-     </view>
+    <view
+      class="upload"
+      @tap="uploadTap">
+      上传图片
+    </view>
+    <view
+      class="getCropperImage"
+      @tap="getCropperImage">
+      生成图片
+    </view>
   </view>
+</view>
 </template>
 
 <script>
@@ -139,16 +150,34 @@ export default class Index extends wepy.page {
     cropper: Cropper
   }
 
+  events = {
+    ready () {
+      console.log('we-cropper ready')
+    },
+    beforeImageLoad () {
+      console.log('we-cropper beforeImageLoad')
+    },
+    imageLoad () {
+      console.log('we-cropper imageLoad')
+    },
+    beforeDraw () {
+      console.log('we-cropper beforeDraw')
+    }
+  }
+
   methods = {
-     async uploadTap () {
-        const res = await wepy.chooseImage({
+     uploadTap () {
+        wx.chooseImage({
           count: 1, // 默认9
           sizeType: ['original', 'compressed'], // 可以指定是原图还是压缩图，默认二者都有
-          sourceType: ['album', 'camera'] // 可以指定来源是相册还是相机，默认二者都有
+          sourceType: ['album', 'camera'], // 可以指定来源是相册还是相机，默认二者都有
+          success: (res) => {
+            const src = res.tempFilePaths[0]
+            //  获取裁剪图片资源后，给data添加src属性及其值
+
+            this.$invoke('cropper', 'pushOrigin', src)
+          }
         })
-        const src = res.tempFilePaths[0]
-        //  获取裁剪图片资源后，给data添加src属性及其值
-        this.$invoke('cropper', 'pushOrigin', src)
       },
       getCropperImage () {
         this.$invoke('cropper', 'getCropperImage', (src) => {
@@ -167,6 +196,6 @@ export default class Index extends wepy.page {
 </script>
 
 <style lang="less">
-// ...
-</script>
+
+</style>
 ```
