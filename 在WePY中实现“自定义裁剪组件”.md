@@ -13,7 +13,7 @@
 <template>
   <canvas
     class="cropper"
-    disable-scroll="{{disable}}"
+    disable-scroll="true"
     @touchstart="ts"
     @touchmove="tm"
     @touchend="te"
@@ -30,8 +30,7 @@ import WeCropper from 'we-cropper'
 export default class Cropper extends wepy.component {
   data = {
     $: null,
-    id: 'cropper',
-    disable: true
+    id: 'cropper'
   }
 
   props = {
