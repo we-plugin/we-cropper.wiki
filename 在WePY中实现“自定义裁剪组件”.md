@@ -21,6 +21,11 @@
     @error="canvasError"
     canvas-id="cropper">
   </canvas>
+  <canvas
+    class="cropper"
+    disable-scroll="true"
+    style="position: fixed; top: -{{width * pixelRatio}}px; left: -{{height * pixelRatio}}px; width:{{width * pixelRatio}}px;height:{{height * pixelRatio}}px;"
+    canvas-id="targetCropper">
 </template>
 
 <script>
@@ -30,7 +35,8 @@ import WeCropper from 'we-cropper'
 export default class Cropper extends wepy.component {
   data = {
     $: null,
-    id: 'cropper'
+    id: 'cropper',
+    targetId: 'targetCropper'
   }
 
   props = {
@@ -43,6 +49,9 @@ export default class Cropper extends wepy.component {
     },
     height () {
       return this.options.height
+    },
+    pixelRatio () {
+      return this.options.pixelRatio
     }
   }
 
@@ -67,8 +76,9 @@ export default class Cropper extends wepy.component {
     updateCanvas () {
       this.$.updateCanvas()
     }
-    getCropperImage (fn, ev) {
-      this.$.getCropperImage(fn)
+    getCropperImage () {
+      // we-cropper v1.3.0 之后 getCropperImage 方法返回 Promise 对象
+      return this.$.getCropperImage()
     }
     getCropperBase64 (fn, ev) {
       this.$.getCropperImage(fn)
@@ -77,6 +87,7 @@ export default class Cropper extends wepy.component {
   onLoad () {
     const options = this.options
     options.id = this.id
+    options.targetId = this.targetId
     this.$ = new WeCropper(options)
     .on('ready', (...args) => {
       this.$emit('ready', ...args) 
@@ -90,7 +101,6 @@ export default class Cropper extends wepy.component {
     .on('beforeDraw', (...args) => {
       this.$emit('beforeDraw', ...args)
     })
-    .updateCanvas()
   }
 }
 </script>
@@ -179,15 +189,13 @@ export default class Index extends wepy.page {
         })
       },
       getCropperImage () {
-        this.$invoke('cropper', 'getCropperImage', (src) => {
-          if (src) {
+        this.$invoke('cropper', 'getCropperImage').then((src) => {
             wepy.previewImage({
               current: '', // 当前显示图片的http链接
               urls: [src] // 需要预览的图片http链接列表
             })
-          } else {
+        }).catch(err => {
             console.log('获取图片地址失败，请稍后重试')
-          }
         })
       }
   }
